@@ -243,6 +243,136 @@ def check_ascending_trendline_support(df_w_c, df_w_l, df_w_h, lookback_weeks=40)
     except: pass
     return False, 0.0, None, None
 
+def analyze_early_breakout_sweet_spot(stock_df):
+    """
+    Catches Post-Squeeze Breakout Continuation setups in Days 1-4:
+    1) Rising 200 EMA + prior Bollinger Band squeeze
+    2) Volume-backed breakout above Upper BB & 20D high within last 4 sessions
+    3) Bullish MA fan-out (Close > 9 > 20 > 50 > 200 EMA) without overextension (1.5%-8% above 20 EMA)
+    4) Holding above breakout midpoint with volume dry-up on red pause candles
+    5) Fresh Wilder's RSI(14) momentum in the 60-72 sweet spot
+    """
+    if stock_df is None or len(stock_df) < 200:
+        return None
+
+    close = stock_df['Close'].astype(float)
+    open_p = stock_df['Open'].astype(float)
+    high = stock_df['High'].astype(float)
+    low = stock_df['Low'].astype(float)
+    vol = stock_df['Volume'].astype(float)
+
+    c_now = float(close.iloc[-1])
+    avg_turnover_cr = float((close * vol).rolling(20).mean().iloc[-1]) / 1e7
+    if c_now < 50 or avg_turnover_cr < 10:
+        return None
+
+    # Moving Averages
+    ema9 = close.ewm(span=9, adjust=False).mean()
+    ema20 = close.ewm(span=20, adjust=False).mean()
+    ema50 = close.ewm(span=50, adjust=False).mean()
+    ema200 = close.ewm(span=200, adjust=False).mean()
+
+    # Bollinger Bands (20, 2)
+    bb_mid = close.rolling(20).mean()
+    bb_std = close.rolling(20).std()
+    bb_upper = bb_mid + (2 * bb_std)
+    bb_lower = bb_mid - (2 * bb_std)
+    bb_width = (bb_upper - bb_lower) / bb_mid
+
+    # Wilder's RSI (14) + 14-period Signal Line (matches TradingView)
+    delta = close.diff()
+    gain = delta.clip(lower=0).ewm(alpha=1/14, adjust=False).mean()
+    loss = (-delta.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean()
+    rs = gain / loss.replace(0, 1e-9)
+    rsi = 100 - (100 / (1 + rs))
+    rsi_ma = rsi.rolling(14).mean()
+
+    vol_sma20 = vol.rolling(20).mean()
+    prior_20h = high.shift(1).rolling(20).max()
+
+    # 1. Rising 200 EMA & Prior Bollinger Squeeze (5 to 20 bars ago)
+    rising_200 = float(ema200.iloc[-1]) > float(ema200.iloc[-20])
+    prior_squeeze = float(bb_width.iloc[-20:-4].min()) < float(bb_width.iloc[-60:].median())
+    if not (rising_200 and prior_squeeze):
+        return None
+
+    # 2. Volume-backed breakout occurred within the last 4 sessions
+    bo_pos = None
+    for offset in range(-4, 0):
+        if (
+            float(close.iloc[offset]) > float(bb_upper.iloc[offset])
+            and float(close.iloc[offset]) > float(prior_20h.iloc[offset])
+            and float(vol.iloc[offset]) >= 1.5 * float(vol_sma20.iloc[offset])
+        ):
+            bo_pos = len(stock_df) + offset
+            break
+
+    if bo_pos is None:
+        return None
+
+    days_since_bo = (len(stock_df) - 1) - bo_pos
+    bo_mid = (float(high.iloc[bo_pos]) + float(low.iloc[bo_pos])) / 2.0
+    bo_low = float(low.iloc[bo_pos])
+    bo_vol = float(vol.iloc[bo_pos])
+    bo_vol_ratio = bo_vol / max(float(vol_sma20.iloc[bo_pos]), 1.0)
+
+    # 3. Bullish MA alignment & Anti-Chase Cap
+    e9, e20, e50, e200 = float(ema9.iloc[-1]), float(ema20.iloc[-1]), float(ema50.iloc[-1]), float(ema200.iloc[-1])
+    ma_stacked = (c_now > e9 > e20 > e50 > e200)
+    dist_ema20 = (c_now - e20) / e20
+    ema_pinch = abs(e20 - e50) / e50 <= 0.05
+    not_extended = (0.015 <= dist_ema20 <= 0.08) and ema_pinch
+
+    # 4. Holding gains tightly (dry-up on red pause candle)
+    holding_pivot = c_now >= bo_mid
+    o_now = float(open_p.iloc[-1])
+    v_now = float(vol.iloc[-1])
+    is_red_today = c_now < o_now
+    today_vol_ratio = v_now / max(float(vol_sma20.iloc[-1]), 1.0)
+    healthy_vol = (v_now < bo_vol) if is_red_today else True
+
+    # 5. Fresh RSI Momentum (60-72, above signal line, broke out from below 55 recently)
+    rsi_now = float(rsi.iloc[-1])
+    rsi_fresh = (
+        60.0 <= rsi_now <= 72.0
+        and rsi_now > float(rsi_ma.iloc[-1])
+        and float(rsi.iloc[-12:-2].min()) < 55.0
+    )
+
+    if not all([ma_stacked, not_extended, holding_pivot, healthy_vol, rsi_fresh]):
+        return None
+
+    # Classify exact stage inside the circled pocket
+    body_pct = abs(c_now - o_now) / max(o_now, 1.0)
+    if days_since_bo == 0:
+        stage = "Day 1 Ignition"
+    elif is_red_today or (body_pct <= 0.015 and v_now < bo_vol):
+        stage = "Tight Pause (Sweet Spot)"
+    else:
+        stage = "Early Continuation"
+
+    # Protective Stop-Loss: higher of breakout candle low or 20 EMA
+    sl_level = round(max(bo_low, e20), 1)
+    if sl_level >= c_now:
+        sl_level = round(e20, 1)
+    if (c_now - sl_level) <= 0:
+        return None
+
+    risk_pct = round(((c_now - sl_level) / c_now) * 100.0, 2)
+
+    return {
+        "Stage": stage,
+        "Days_Since_BO": days_since_bo,
+        "Dist_20EMA_%": round(dist_ema20 * 100.0, 2),
+        "RSI_Wilder": round(rsi_now, 1),
+        "BO_Vol_x": round(bo_vol_ratio, 2),
+        "Today_Vol_x": round(today_vol_ratio, 2),
+        "Turnover_Cr": round(avg_turnover_cr, 1),
+        "Pivot_SL": sl_level,
+        "Risk_%": risk_pct,
+        "BO_Mid": round(bo_mid, 2)
+    }
+
 def format_telegram_text(df_stocks, title, regime="Neutral"):
     msg = f"🚨 *{title}* 🚨\n🧭 Macro Regime: *{regime}*\n\n"
     if not df_stocks.empty:
@@ -253,6 +383,8 @@ def format_telegram_text(df_stocks, title, regime="Neutral"):
             msg += f"   🏆 Score: *{r['Score']}/100* | RS vs Nifty: *{r['RS_Rating']}*\n"
             msg += f"   ⚡ *Entry Zone: {r.get('EntryZone', '₹'+str(r['Entry']))}* | SL: ₹{r['EqSL']}\n"
             msg += f"   🎯 TGTs: T1: ₹{r['EqT1']} | T2: ₹{r['EqT2']} | T3: ₹{r['EqT3']}\n"
+            if 'Dist_20EMA_%' in r and pd.notna(r['Dist_20EMA_%']):
+                msg += f"   📐 vs 20EMA: *+{r['Dist_20EMA_%']}%* | BO Vol: *{r['BO_Vol_x']}x* | Risk: *{r['Risk_%']}%*\n"
             msg += f"   🔗 [TradingView](https://in.tradingview.com/chart/?symbol=NSE:{r['RawStock']})\n\n"
     return msg
 
@@ -369,6 +501,7 @@ def run():
     obv_ema20 = obv.ewm(span=20).mean()
 
     valid_setups = []
+    sweet_spot_setups = []
 
     for ticker in closes.columns:
         symbol = ticker.replace(".NS", "")
@@ -425,13 +558,97 @@ def run():
             stock_ret_20d = float(df_c.iloc[-1] / df_c.iloc[-20] - 1)
             stock_ret_60d = float(df_c.iloc[-1] / df_c.iloc[-60] - 1)
             rs_score_composite = (stock_ret_20d - nifty_return_20d) * 0.5 + (stock_ret_60d - nifty_return_60d) * 0.5
-            is_rs_outperformer = rs_score_composite > 0
 
             atr_3d_avg = float((df_h.tail(3) - df_l.tail(3)).mean())
             atr_20d_avg = float((df_h.tail(20) - df_l.tail(20)).mean())
             is_range_contracted = atr_3d_avg <= (atr_20d_avg * 0.68)
             is_volume_dryup = vol_today <= (vol_50_avg * 0.75)
             is_vcp = is_range_contracted and is_volume_dryup and (close_p >= d_ema20)
+
+            curr_obv = float(obv[ticker].iloc[-1])
+            curr_obv_ema = float(obv_ema20[ticker].iloc[-1])
+            rs_rating_display = f"+{round(rs_score_composite*100, 1)}%" if rs_score_composite > 0 else f"{round(rs_score_composite*100, 1)}%"
+
+            # Helper to compute composite institutional score once when needed
+            def compute_score(sec_cache):
+                sc = 0
+                if is_stage_2: sc += 15
+                if d_ema20 > d_ema50: sc += 5
+                if check_structure_hh_hl(df_h, df_l): sc += 5
+
+                if rs_score_composite > 0.10: sc += 25
+                elif rs_score_composite > 0.04: sc += 18
+                elif rs_score_composite > 0: sc += 12
+
+                if is_vcp or is_range_contracted: sc += 12
+                if is_volume_dryup or vol_vs <= 1.0: sc += 8
+
+                if curr_obv > curr_obv_ema: sc += 10
+                if vol_vs >= 1.5 and close_p > prev_close: sc += 5
+
+                if 55 <= rsi_val <= 70: sc += 8
+                elif 48 <= rsi_val <= 75: sc += 4
+                if macd_val > macd_sig and macd_val > 0: sc += 7
+
+                if sec_cache[0] is None:
+                    try: sec_cache[0] = yf.Ticker(ticker, session=session).info.get('sector', 'Unknown')
+                    except: sec_cache[0] = 'Unknown'
+                if sec_cache[0] in leading_sectors: sc = min(100, sc + 5)
+                return sc
+
+            sector_cache = [None]
+
+            # --- EARLY BREAKOUT SWEET SPOT (DAYS 1-4 POST-SQUEEZE) ---
+            if ticker in opens.columns:
+                stock_ohlcv = pd.DataFrame({
+                    'Open': opens[ticker],
+                    'High': highs[ticker],
+                    'Low': lows[ticker],
+                    'Close': closes[ticker],
+                    'Volume': volumes[ticker]
+                }).dropna()
+                ss_hit = analyze_early_breakout_sweet_spot(stock_ohlcv)
+                if ss_hit:
+                    ss_score = compute_score(sector_cache)
+                    # Add squeeze-breakout quality bonus for early base breakouts not yet +25% off 52w low
+                    ss_score = min(100, ss_score + (10 if ss_hit['Stage'] == 'Tight Pause (Sweet Spot)' else 5))
+                    ss_t1, ss_t2, ss_t3 = calculate_dynamic_targets(close_p, atr, df_h, df_l)
+                    ss_sl = ss_hit['Pivot_SL']
+                    ss_qty = int((BASE_CAPITAL_PER_TRADE * HIGH_CONVICTION_MULTIPLIER) / close_p) if ss_score >= 85 else int(BASE_CAPITAL_PER_TRADE / close_p)
+                    if ss_hit['Stage'] == 'Tight Pause (Sweet Spot)':
+                        ss_ez_low = round(max(ss_hit['BO_Mid'], close_p - 0.15 * atr), 1)
+                        ss_ez_high = round(close_p + 0.2 * atr, 1)
+                        ss_best = round(close_p, 1)
+                    else:
+                        ss_ez_low = round(close_p - 0.15 * atr, 1)
+                        ss_ez_high = round(close_p + 0.3 * atr, 1)
+                        ss_best = round(close_p + 0.05 * atr, 1)
+                    ss_tag = f"🎯 {ss_hit['Stage']} (Day +{ss_hit['Days_Since_BO']})"
+                    sweet_spot_setups.append({
+                        'Stock': f"{symbol} (↑)",
+                        'RawStock': symbol,
+                        'Horizon': 'SweetSpot',
+                        'Tag': ss_tag,
+                        'Stage': ss_hit['Stage'],
+                        'Days_Since_BO': ss_hit['Days_Since_BO'],
+                        'Entry': round(close_p, 2),
+                        'EntryZone': f"₹{ss_ez_low} - ₹{ss_ez_high} (🎯 ₹{ss_best})",
+                        'Dist_20EMA_%': ss_hit['Dist_20EMA_%'],
+                        'Qty': ss_qty,
+                        'Risk': round(ss_qty * (close_p - ss_sl), 2),
+                        'Risk_%': ss_hit['Risk_%'],
+                        'RSI': ss_hit['RSI_Wilder'],
+                        'RS_Rating': rs_rating_display,
+                        'BO_Vol_x': ss_hit['BO_Vol_x'],
+                        'Today_Vol_x': ss_hit['Today_Vol_x'],
+                        'Vol vs 50d': vol_vs,
+                        'Turnover_Cr': ss_hit['Turnover_Cr'],
+                        'EqSL': ss_sl,
+                        'EqT1': ss_t1,
+                        'EqT2': ss_t2,
+                        'EqT3': ss_t3,
+                        'Score': ss_score
+                    })
 
             macd_hist = macd_val - macd_sig
             is_macd_bullish_cross = (prev_macd_val <= prev_macd_sig) and (macd_val > macd_sig) and (macd_val > 0) and (macd_hist > 0.05 * atr)
@@ -487,32 +704,7 @@ def run():
             eq_sl = round(close_p - sl_multiplier * atr, 1)
             if (close_p - eq_sl) <= 0: continue
 
-            score = 0
-            if is_stage_2: score += 15
-            if d_ema20 > d_ema50: score += 5
-            if check_structure_hh_hl(df_h, df_l): score += 5
-
-            if rs_score_composite > 0.10: score += 25
-            elif rs_score_composite > 0.04: score += 18
-            elif rs_score_composite > 0: score += 12
-
-            if is_vcp or is_range_contracted: score += 12
-            if is_volume_dryup or vol_vs <= 1.0: score += 8
-
-            curr_obv = float(obv[ticker].iloc[-1])
-            curr_obv_ema = float(obv_ema20[ticker].iloc[-1])
-            if curr_obv > curr_obv_ema: score += 10
-            if vol_vs >= 1.5 and close_p > prev_close: score += 5
-
-            if 55 <= rsi_val <= 70: score += 8
-            elif 48 <= rsi_val <= 75: score += 4
-            if macd_val > macd_sig and macd_val > 0: score += 7
-
-            try:
-                stock_sec = yf.Ticker(ticker, session=session).info.get('sector', 'Unknown')
-                if stock_sec in leading_sectors: score = min(100, score + 5)
-            except: pass
-
+            score = compute_score(sector_cache)
             if score < 65: continue
 
             cash_qty = int(BASE_CAPITAL_PER_TRADE / close_p)
@@ -523,7 +715,6 @@ def run():
             else: ez_low, ez_high, best_entry = round(close_p - 0.15 * atr, 1), round(close_p + 0.3 * atr, 1), round(close_p + 0.05 * atr, 1)
 
             entry_zone_str = f"₹{ez_low} - ₹{ez_high} (🎯 ₹{best_entry})"
-            rs_rating_display = f"+{round(rs_score_composite*100, 1)}%" if rs_score_composite > 0 else f"{round(rs_score_composite*100, 1)}%"
 
             valid_setups.append({
                 'Stock': f"{symbol} (↑)",
@@ -551,16 +742,39 @@ def run():
     df_all = pd.DataFrame(valid_setups).drop_duplicates(subset=['Stock']).sort_values(by=['Score', 'Vol vs 50d'], ascending=[False, False]) if valid_setups else pd.DataFrame()
     df_all.to_csv("all_setups.csv", index=False) if not df_all.empty else pd.DataFrame(columns=['Stock', 'RawStock', 'Horizon', 'Tag', 'Entry', 'EntryZone', 'Qty', 'Risk', 'RSI', 'RS_Rating', 'Vol vs 50d', 'EqSL', 'EqT1', 'EqT2', 'EqT3', 'Score']).to_csv("all_setups.csv", index=False)
 
+    # Save Sweet Spot Breakouts CSV (prioritize Tight Pause first, then lowest distance from 20 EMA)
+    ss_cols = [
+        'Stock', 'RawStock', 'Horizon', 'Tag', 'Stage', 'Days_Since_BO',
+        'Entry', 'EntryZone', 'Dist_20EMA_%', 'Qty', 'Risk', 'Risk_%',
+        'RSI', 'RS_Rating', 'BO_Vol_x', 'Today_Vol_x', 'Vol vs 50d',
+        'Turnover_Cr', 'EqSL', 'EqT1', 'EqT2', 'EqT3', 'Score'
+    ]
+    if sweet_spot_setups:
+        stage_rank = {'Tight Pause (Sweet Spot)': 0, 'Day 1 Ignition': 1, 'Early Continuation': 2}
+        df_sweet_spot = pd.DataFrame(sweet_spot_setups).drop_duplicates(subset=['Stock'])
+        df_sweet_spot['_stage_rank'] = df_sweet_spot['Stage'].map(stage_rank).fillna(3)
+        df_sweet_spot = df_sweet_spot.sort_values(
+            by=['_stage_rank', 'Dist_20EMA_%', 'Score'],
+            ascending=[True, True, False]
+        ).drop(columns=['_stage_rank'])
+        df_sweet_spot[ss_cols].to_csv("sweet_spot_breakouts.csv", index=False)
+    else:
+        df_sweet_spot = pd.DataFrame(columns=ss_cols)
+        df_sweet_spot.to_csv("sweet_spot_breakouts.csv", index=False)
+
+    # Export chart data for BOTH main setups and Sweet Spot setups (deduplicated)
     chart_data_list = []
-    if valid_setups:
-        for r in valid_setups:
-            sym = r['RawStock']
-            t = f"{sym}.NS"
-            try:
-                if t in opens.columns:
-                    temp = pd.DataFrame({'Date': opens.index.strftime('%Y-%m-%d'), 'Ticker': sym, 'Open': opens[t], 'High': highs[t], 'Low': lows[t], 'Close': closes[t], 'Volume': volumes[t]}).dropna().tail(150)
-                    chart_data_list.append(temp)
-            except: pass
+    seen_chart_syms = set()
+    for r in (valid_setups + sweet_spot_setups):
+        sym = r['RawStock']
+        if sym in seen_chart_syms: continue
+        seen_chart_syms.add(sym)
+        t = f"{sym}.NS"
+        try:
+            if t in opens.columns:
+                temp = pd.DataFrame({'Date': opens.index.strftime('%Y-%m-%d'), 'Ticker': sym, 'Open': opens[t], 'High': highs[t], 'Low': lows[t], 'Close': closes[t], 'Volume': volumes[t]}).dropna().tail(150)
+                chart_data_list.append(temp)
+        except: pass
             
     if chart_data_list: pd.concat(chart_data_list).to_csv("chart_data.csv", index=False)
     else: pd.DataFrame(columns=['Date', 'Ticker', 'Open', 'High', 'Low', 'Close', 'Volume']).to_csv("chart_data.csv", index=False)
@@ -571,6 +785,10 @@ def run():
     df_macd = df_all[df_all['Horizon'] == 'MACD'].head(20) if not df_all.empty else pd.DataFrame()
     df_swing = df_all[df_all['Horizon'] == 'Swing'].head(20) if not df_all.empty else pd.DataFrame()
     df_btst = df_all[df_all['Horizon'] == 'BTST'].head(20) if not df_all.empty else pd.DataFrame()
+
+    if not df_sweet_spot.empty:
+        new_ss = get_new_alerts(df_sweet_spot.head(20), "SweetSpot")
+        if not new_ss.empty: send_telegram_message(format_telegram_text(new_ss, "🎯 Early Breakout Sweet Spot (Days 1-4)", nifty_regime))
 
     if not df_value.empty:
         new_value = get_new_alerts(df_value, "Value")
@@ -596,8 +814,8 @@ def run():
         new_swing = get_new_alerts(df_swing, "Swing")
         if not new_swing.empty: send_telegram_message(format_telegram_text(new_swing, "📈 Structural Swing Trades", nifty_regime))
 
-    if df_all.empty:
-        send_telegram_message(f"🛡️ *Quant Scan Complete*\n\nZero stocks passed the Minervini Stage 2 / VCP quality filters today. Capital protected in 100% Cash.\n🧭 {nifty_regime}")
+    if df_all.empty and df_sweet_spot.empty:
+        send_telegram_message(f"🛡️ *Quant Scan Complete*\n\nZero stocks passed the Minervini Stage 2 / VCP / Sweet-Spot filters today. Capital protected in 100% Cash.\n🧭 {nifty_regime}")
 
 if __name__ == "__main__":
     run()
