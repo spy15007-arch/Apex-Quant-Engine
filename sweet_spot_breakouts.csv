@@ -1,6 +1,4 @@
 Stock,RawStock,Horizon,Tag,Stage,Days_Since_BO,Entry,EntryZone,Dist_20EMA_%,Qty,Risk,Risk_%,RSI,RS_Rating,BO_Vol_x,Today_Vol_x,Vol vs 50d,Turnover_Cr,EqSL,EqT1,EqT2,EqT3,Score
-DRREDDY (↑),DRREDDY,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +2),Tight Pause (Sweet Spot),2,1444.0,₹1439.6 - ₹1449.9 (🎯 ₹1444.0),3.89,69,3581.1,3.59,67.2,+8.9%,2.76,0.96,0.85,271.1,1392.1,1473.9,1496.2,1527.6,86
-GAIL (↑),GAIL,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +2),Tight Pause (Sweet Spot),2,198.5,₹197.8 - ₹199.4 (🎯 ₹198.5),4.54,251,1656.6,3.32,67.5,+2.4%,1.7,0.82,0.95,219.9,191.9,203.3,206.9,212.0,75
-RBLBANK (↑),RBLBANK,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +3),Tight Pause (Sweet Spot),3,416.0,₹414.2 - ₹418.4 (🎯 ₹416.0),5.1,120,2424.0,4.86,66.0,-2.4%,2.54,0.93,0.79,160.1,395.8,428.7,438.2,451.5,69
-TECHM (↑),TECHM,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +2),Tight Pause (Sweet Spot),2,962.25,₹957.8 - ₹968.2 (🎯 ₹962.2),5.24,103,4660.75,4.7,64.1,+10.7%,2.37,1.69,1.37,476.4,917.0,994.6,1018.4,1052.2,90
-NAUKRI (↑),NAUKRI,SweetSpot,🎯 Day 1 Ignition (Day +0),Day 1 Ignition,0,1300.0,₹1294.1 - ₹1311.7 (🎯 ₹1302.0),7.3,38,3359.2,6.8,66.3,-0.6%,3.12,3.12,2.88,156.8,1211.6,1343.0,1374.7,1419.7,56
+RBLBANK (↑),RBLBANK,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +2),Tight Pause (Sweet Spot),2,411.0,₹409.2 - ₹413.4 (🎯 ₹411.0),4.4,121,2093.3,4.21,63.6,-3.5%,2.54,0.64,0.79,157.9,393.7,424.4,434.3,448.3,73
+DRREDDY (↑),DRREDDY,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +1),Tight Pause (Sweet Spot),1,1446.8,₹1442.3 - ₹1452.8 (🎯 ₹1446.8),4.52,34,1859.8,3.78,68.1,+8.3%,2.76,1.37,0.85,270.0,1392.1,1477.1,1499.7,1531.5,81
+TECHM (↑),TECHM,SweetSpot,🎯 Early Continuation (Day +1),Early Continuation,1,958.45,₹954.0 - ₹967.3 (🎯 ₹959.9),5.4,104,4310.8,4.32,63.4,+10.1%,2.37,2.34,1.37,459.6,917.0,989.8,1013.0,1045.8,85
