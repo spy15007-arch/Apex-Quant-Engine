@@ -1,4 +1,4 @@
 Stock,RawStock,Horizon,Tag,Stage,Days_Since_BO,Entry,EntryZone,Dist_20EMA_%,Qty,Risk,Risk_%,RSI,RS_Rating,BO_Vol_x,Today_Vol_x,Vol vs 50d,Turnover_Cr,EqSL,EqT1,EqT2,EqT3,Score
-RBLBANK (↑),RBLBANK,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +2),Tight Pause (Sweet Spot),2,411.0,₹409.2 - ₹413.4 (🎯 ₹411.0),4.4,121,2093.3,4.21,63.6,-3.5%,2.54,0.64,0.79,157.9,393.7,424.4,434.3,448.3,73
-DRREDDY (↑),DRREDDY,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +1),Tight Pause (Sweet Spot),1,1446.8,₹1442.3 - ₹1452.8 (🎯 ₹1446.8),4.52,34,1859.8,3.78,68.1,+8.3%,2.76,1.37,0.85,270.0,1392.1,1477.1,1499.7,1531.5,81
-TECHM (↑),TECHM,SweetSpot,🎯 Early Continuation (Day +1),Early Continuation,1,958.45,₹954.0 - ₹967.3 (🎯 ₹959.9),5.4,104,4310.8,4.32,63.4,+10.1%,2.37,2.34,1.37,459.6,917.0,989.8,1013.0,1045.8,85
+NAUKRI (↑),NAUKRI,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +1),Tight Pause (Sweet Spot),1,1283.0,₹1277.3 - ₹1290.6 (🎯 ₹1283.0),5.31,38,2454.8,5.04,62.5,-0.5%,3.07,0.92,0.85,157.8,1218.4,1325.4,1356.6,1400.9,64
+GAIL (↑),GAIL,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +3),Tight Pause (Sweet Spot),3,201.38,₹200.7 - ₹202.2 (🎯 ₹201.4),5.45,248,2351.04,4.71,70.2,+5.8%,1.7,1.51,1.74,225.9,191.9,206.2,209.7,214.8,78
+HCLTECH (↑),HCLTECH,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +3),Tight Pause (Sweet Spot),3,1556.5,₹1549.2 - ₹1566.2 (🎯 ₹1556.5),7.31,64,6790.4,6.82,65.2,+15.7%,1.9,0.99,0.89,542.5,1450.4,1620.5,1666.4,1732.8,94
