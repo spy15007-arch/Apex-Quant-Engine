@@ -1,21 +1,25 @@
 Stock,RawStock,Horizon,Tag,Entry,EntryZone,Qty,Risk,RSI,RS_Rating,Vol vs 50d,EqSL,EqT1,EqT2,EqT3,Score,TL_D1,TL_V1,TL_V2
-TECHM (↑),TECHM,Pre-Breakout,🗜️ VCP Contraction Dry-Up,949.0,₹944.9 - ₹957.2 (🎯 ₹950.4),105,2289.0,61.5,+7.7%,0.48,927.2,979.9,1002.5,1034.8,93,,,0.0
-COFORGE (↑),COFORGE,Pre-Breakout,💥 Pre-Breakout Coil,2286.5,₹2275.5 - ₹2308.5 (🎯 ₹2290.2),43,2838.0,62.2,+14.5%,0.53,2220.5,2371.7,2433.9,2522.7,88,,,0.0
-360ONE (↑),360ONE,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1285.0,₹1279.9 - ₹1295.1 (🎯 ₹1286.7),38,1151.4,64.2,+9.3%,0.71,1254.7,1321.3,1348.1,1386.0,81,,,0.0
-LTTS (↑),LTTS,Swing,🔄 20-EMA Pullback Retest,4393.4,₹4321.0 - ₹4393.4 (🎯 ₹4345.6),11,1350.8,60.0,+10.7%,0.11,4270.6,4538.9,4644.8,4796.5,81,,,0.0
-MCX (↑),MCX,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),4127.0,₹4106.8 - ₹4167.3 (🎯 ₹4133.7),12,1452.0,74.9,+12.5%,0.88,4006.0,4293.1,4413.2,4586.0,77,,,0.0
-PETRONET (↑),PETRONET,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),347.95,₹346.8 - ₹350.3 (🎯 ₹348.3),143,993.85,68.9,+9.3%,0.73,341.0,356.4,362.6,371.4,76,,,0.0
-NAVINFLUOR (↑),NAVINFLUOR,Pre-Breakout,💥 Pre-Breakout Coil,11726.0,₹11677.0 - ₹11824.0 (🎯 ₹11742.3),4,1175.6,78.8,+24.1%,0.97,11432.1,12170.2,12487.1,12947.6,75,,,0.0
-ZYDUSLIFE (↑),ZYDUSLIFE,Pre-Breakout,💥 Pre-Breakout Coil,1254.6,₹1250.1 - ₹1263.6 (🎯 ₹1256.1),39,1053.0,61.0,+2.2%,0.42,1227.6,1286.9,1310.8,1344.6,75,,,0.0
-AXISBANK (↑),AXISBANK,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1462.9,₹1457.9 - ₹1472.9 (🎯 ₹1464.6),34,1023.4,65.7,+6.3%,0.57,1432.8,1500.4,1527.9,1567.1,74,,,0.0
-KOTAKBANK (↑),KOTAKBANK,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),522.4,₹520.7 - ₹525.9 (🎯 ₹523.0),95,997.5,61.6,+8.7%,0.46,511.9,535.0,544.3,557.4,74,,,0.0
-DIVISLAB (↑),DIVISLAB,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),12895.0,₹12847.9 - ₹12989.3 (🎯 ₹12910.7),3,848.4,82.9,+21.5%,0.55,12612.2,13323.8,13629.6,14074.1,73,,,0.0
-BALRAMCHIN (↑),BALRAMCHIN,Pre-Breakout,🗜️ VCP Contraction Dry-Up,694.8,₹691.2 - ₹702.0 (🎯 ₹696.0),71,1363.2,69.5,-2.5%,0.47,675.6,724.1,745.3,775.8,70,,,0.0
-HDFCBANK (↑),HDFCBANK,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),875.0,₹872.3 - ₹880.5 (🎯 ₹875.9),57,934.8,71.5,+7.1%,0.41,858.6,895.1,909.9,930.9,70,,,0.0
-INDIGO (↑),INDIGO,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),5742.0,₹5722.1 - ₹5781.7 (🎯 ₹5748.6),8,953.6,61.1,+5.3%,0.85,5622.8,5870.2,5966.6,6101.4,69,,,0.0
-ICICIBANK (↑),ICICIBANK,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1678.4,₹1673.4 - ₹1688.5 (🎯 ₹1680.1),29,875.8,64.8,+7.6%,0.5,1648.2,1711.3,1736.0,1770.6,69,,,0.0
-AUROPHARMA (↑),AUROPHARMA,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1900.0,₹1893.3 - ₹1913.5 (🎯 ₹1902.2),26,1050.4,63.5,+3.9%,0.88,1859.6,1948.0,1983.4,2033.6,68,,,0.0
-APOLLOHOSP (↑),APOLLOHOSP,Pre-Breakout,💥 Pre-Breakout Coil,9440.0,₹9412.7 - ₹9494.7 (🎯 ₹9449.1),5,820.5,59.4,+1.0%,0.56,9275.9,9668.0,9832.6,10069.7,68,,,0.0
-CIPLA (↑),CIPLA,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1508.5,₹1504.1 - ₹1517.4 (🎯 ₹1510.0),33,877.8,77.5,+2.5%,0.87,1481.9,1543.6,1569.1,1605.7,67,,,0.0
-PVRINOX (↑),PVRINOX,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1689.6,₹1681.3 - ₹1706.2 (🎯 ₹1692.4),29,1441.3,48.6,+11.8%,0.63,1639.9,1737.1,1773.6,1823.9,67,,,0.0
-INDHOTEL (↑),INDHOTEL,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),918.7,₹915.3 - ₹925.5 (🎯 ₹919.8),54,1101.6,54.7,+9.1%,0.76,898.3,939.4,955.1,976.9,65,,,0.0
+COFORGE (↑),COFORGE,Pre-Breakout,🗜️ VCP Contraction Dry-Up,2293.8,₹2283.4 - ₹2314.7 (🎯 ₹2297.3),43,2395.1,72.8,+13.5%,0.19,2238.1,2377.7,2438.6,2526.0,96,,,0.0
+LAURUSLABS (↑),LAURUSLABS,Pre-Breakout,🗜️ VCP Contraction Dry-Up,2783.0,₹2771.8 - ₹2805.4 (🎯 ₹2786.7),35,2086.0,78.1,+24.3%,0.31,2723.4,2896.0,2975.4,3092.1,92,,,0.0
+TECHM (↑),TECHM,Pre-Breakout,💥 Pre-Breakout Coil,971.15,₹967.0 - ₹979.4 (🎯 ₹972.5),102,2514.3,63.0,+11.2%,0.66,946.5,1002.9,1026.0,1059.1,88,,,0.0
+EICHERMOT (↑),EICHERMOT,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),8488.0,₹8460.5 - ₹8543.1 (🎯 ₹8497.2),5,826.0,57.6,+4.2%,0.49,8322.8,8704.6,8862.2,9087.9,81,,,0.0
+SUNPHARMA (↑),SUNPHARMA,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),2001.0,₹1994.8 - ₹2013.5 (🎯 ₹2003.1),24,900.0,63.3,+0.4%,0.65,1963.5,2044.5,2076.8,2122.4,75,,,0.0
+NAVINFLUOR (↑),NAVINFLUOR,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),11825.0,₹11776.9 - ₹11921.3 (🎯 ₹11841.0),4,1155.6,85.6,+25.6%,0.47,11536.1,12268.2,12583.8,13043.1,75,,,0.0
+ZYDUSLIFE (↑),ZYDUSLIFE,Pre-Breakout,💥 Pre-Breakout Coil,1259.7,₹1255.3 - ₹1268.5 (🎯 ₹1261.2),39,1025.7,55.4,+1.2%,0.21,1233.4,1291.5,1314.9,1348.2,75,,,0.0
+TCS (↑),TCS,Pre-Breakout,💥 Pre-Breakout Coil,2664.7,₹2653.4 - ₹2687.2 (🎯 ₹2668.5),18,1216.8,60.7,+9.9%,0.3,2597.1,2760.0,2828.6,2927.7,74,,,0.0
+DIVISLAB (↑),DIVISLAB,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),12863.0,₹12815.3 - ₹12958.5 (🎯 ₹12878.9),3,859.5,76.7,+21.6%,1.0,12576.5,13294.2,13602.0,14049.1,73,,,0.0
+360ONE (↑),360ONE,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1277.6,₹1272.6 - ₹1287.6 (🎯 ₹1279.3),39,1170.0,71.0,+7.1%,0.61,1247.6,1314.0,1340.8,1378.9,72,,,0.0
+BANKBARODA (↑),BANKBARODA,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),296.1,₹295.0 - ₹298.3 (🎯 ₹296.5),168,1125.6,70.1,+11.0%,0.49,289.4,304.2,310.2,318.8,72,,,0.0
+CIPLA (↑),CIPLA,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1514.5,₹1510.1 - ₹1523.3 (🎯 ₹1516.0),33,867.9,73.9,+2.9%,0.44,1488.2,1549.4,1574.7,1611.1,71,,,0.0
+INDHOTEL (↑),INDHOTEL,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),905.55,₹902.2 - ₹912.2 (🎯 ₹906.7),55,1097.25,50.6,+5.9%,0.34,885.6,925.9,941.4,962.9,70,,,0.0
+PETRONET (↑),PETRONET,Swing,🔄 20-EMA Pullback Retest (+RSI Div),337.3,₹332.2 - ₹337.3 (🎯 ₹333.9),148,1243.2,57.6,+5.6%,0.93,328.9,346.1,352.7,362.0,69,,,0.0
+MCX (↑),MCX,Swing,🔄 20-EMA Pullback Retest (+RSI Div),3979.5,₹3895.8 - ₹3979.5 (🎯 ₹3923.6),12,1669.2,66.9,+8.0%,0.73,3840.4,4148.4,4270.8,4446.7,69,,,0.0
+HDFCBANK (↑),HDFCBANK,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),874.8,₹872.1 - ₹880.2 (🎯 ₹875.7),57,917.7,63.7,+8.4%,0.42,858.7,895.2,910.1,931.4,69,,,0.0
+AXISBANK (↑),AXISBANK,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1461.9,₹1457.0 - ₹1471.8 (🎯 ₹1463.5),34,1009.8,60.5,+5.7%,0.3,1432.2,1497.7,1524.1,1561.5,69,,,0.0
+METROPOLIS (↑),METROPOLIS,Pre-Breakout,💥 Pre-Breakout Coil,625.2,₹622.4 - ₹630.9 (🎯 ₹626.1),79,1343.0,69.2,+1.7%,1.0,608.2,646.1,661.5,683.3,68,,,0.0
+AUROPHARMA (↑),AUROPHARMA,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1904.1,₹1897.6 - ₹1917.0 (🎯 ₹1906.3),26,1006.2,59.0,+3.0%,0.17,1865.4,1951.0,1985.5,2034.5,68,,,0.0
+PVRINOX (↑),PVRINOX,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),1695.0,₹1687.1 - ₹1710.9 (🎯 ₹1697.6),29,1380.4,48.0,+10.5%,0.12,1647.4,1741.0,1776.3,1824.9,67,,,0.0
+HINDPETRO (↑),HINDPETRO,Pre-Breakout,💥 Pre-Breakout Coil,398.05,₹396.6 - ₹400.9 (🎯 ₹398.5),125,1068.75,55.5,+1.2%,0.54,389.5,407.4,414.4,424.1,65,,,0.0
+INDIGO (↑),INDIGO,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),5760.5,₹5741.3 - ₹5798.9 (🎯 ₹5766.9),8,921.6,52.5,+4.1%,0.25,5645.3,5886.0,5980.2,6112.1,65,,,0.0
+KOTAKBANK (↑),KOTAKBANK,Swing,🔄 20-EMA Pullback Retest (+RSI Div),515.6,₹506.9 - ₹515.6 (🎯 ₹509.2),96,1113.6,53.9,+7.1%,0.24,504.0,527.8,536.9,549.7,65,,,0.0
+DLF (↑),DLF,Pre-Breakout,💥 Pre-Breakout Coil (+RSI Div),804.0,₹801.2 - ₹809.5 (🎯 ₹804.9),62,1023.0,54.3,+8.7%,0.23,787.5,822.5,836.4,855.8,65,,,0.0
