@@ -1,5 +1,3 @@
 Stock,RawStock,Horizon,Tag,Stage,Days_Since_BO,Entry,EntryZone,Dist_20EMA_%,Qty,Risk,Risk_%,RSI,RS_Rating,BO_Vol_x,Today_Vol_x,Vol vs 50d,Turnover_Cr,EqSL,EqT1,EqT2,EqT3,Score
-INDIGO (↑),INDIGO,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +2),Tight Pause (Sweet Spot),2,5793.0,₹5773.6 - ₹5818.8 (🎯 ₹5793.0),3.53,17,2983.5,3.03,64.3,+4.7%,1.56,0.95,0.59,446.6,5617.5,5919.2,6014.0,6146.7,86
-LT (↑),LT,SweetSpot,🎯 Day 1 Ignition (Day +0),Day 1 Ignition,0,4261.0,₹4250.2 - ₹4282.7 (🎯 ₹4264.6),3.09,11,1092.3,2.33,65.5,+0.1%,1.93,1.93,1.91,689.7,4161.7,4326.7,4376.7,4446.1,67
-GRANULES (↑),GRANULES,SweetSpot,🎯 Day 1 Ignition (Day +0),Day 1 Ignition,0,864.9,₹861.2 - ₹872.4 (🎯 ₹866.1),3.86,57,1647.3,3.34,61.4,-3.9%,1.79,1.79,0.62,104.1,836.0,889.3,907.6,933.3,68
-SUNPHARMA (↑),SUNPHARMA,SweetSpot,🎯 Early Continuation (Day +1),Early Continuation,1,2042.6,₹2035.9 - ₹2055.9 (🎯 ₹2044.8),6.46,24,2246.4,4.58,70.6,+2.6%,2.42,1.69,2.22,432.9,1949.0,2092.4,2129.0,2181.1,77
+LT (↑),LT,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +2),Tight Pause (Sweet Spot),2,4290.0,₹4279.1 - ₹4304.6 (🎯 ₹4290.0),3.08,11,1411.3,2.99,67.4,+0.8%,1.93,0.86,0.75,740.9,4161.7,4366.5,4423.2,4503.3,75
+SUNPHARMA (↑),SUNPHARMA,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +3),Tight Pause (Sweet Spot),3,2075.0,₹2068.4 - ₹2083.9 (🎯 ₹2075.0),6.53,24,3024.0,6.07,71.9,+5.0%,2.42,1.25,1.41,485.2,1949.0,2130.3,2170.2,2227.8,79
