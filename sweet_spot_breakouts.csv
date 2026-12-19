@@ -1,4 +1,4 @@
 Stock,RawStock,Horizon,Tag,Stage,Days_Since_BO,Entry,EntryZone,Dist_20EMA_%,Qty,Risk,Risk_%,RSI,RS_Rating,BO_Vol_x,Today_Vol_x,Vol vs 50d,Turnover_Cr,EqSL,EqT1,EqT2,EqT3,Score
-LT (↑),LT,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +3),Tight Pause (Sweet Spot),3,4324.8,₹4313.9 - ₹4339.4 (🎯 ₹4324.8),3.53,11,1623.6,3.41,69.7,+2.3%,1.93,1.31,1.15,747.2,4177.2,4401.4,4458.1,4538.3,67
-INDUSINDBK (↑),INDUSINDBK,SweetSpot,🎯 Day 1 Ignition (Day +0),Day 1 Ignition,0,1015.45,₹1011.2 - ₹1024.0 (🎯 ₹1016.9),5.74,49,1839.95,3.7,65.1,-1.2%,2.32,2.32,2.72,386.4,977.9,1046.8,1069.9,1102.7,60
+LT (↑),LT,SweetSpot,🎯 Tight Pause (Sweet Spot) (Day +3),Tight Pause (Sweet Spot),3,4324.8,₹4313.9 - ₹4339.4 (🎯 ₹4324.8),3.53,11,1623.6,3.41,69.7,+2.3%,1.93,1.13,0.99,739.7,4177.2,4401.4,4458.1,4538.3,75
+INDUSINDBK (↑),INDUSINDBK,SweetSpot,🎯 Day 1 Ignition (Day +0),Day 1 Ignition,0,1015.45,₹1011.2 - ₹1024.0 (🎯 ₹1016.9),5.74,49,1839.95,3.7,65.1,-1.2%,1.6,1.6,1.84,370.7,977.9,1046.8,1069.9,1102.7,60
 GRANULES (↑),GRANULES,SweetSpot,🎯 Early Continuation (Day +3),Early Continuation,3,872.05,₹868.1 - ₹880.0 (🎯 ₹873.4),3.86,57,1849.65,3.72,61.7,-1.5%,1.79,3.21,3.14,110.4,839.6,900.7,921.8,951.8,65
